@@ -138,8 +138,6 @@ ViewerWebsite:
 
 HeartbeatMonitor:
   Enable: True
-  # The URL of the website to monitor for availability
-  WebsiteURL: https://uptime.betterstack.com/api/v1/heartbeat/ohZ3BGyF7B2HGbWudCHyqzKu
-  # How long to wait for a response from the website before considering it down in seconds
+  WebsiteURL: https://sydneyapp.desmana-eagle.ts.net:8444/ping/dxtpntnko7fudiehq7rjug/spello-lights
   HeartbeatTimeout: 5
   Frequency: 20

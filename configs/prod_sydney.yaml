@@ -137,8 +137,6 @@ ViewerWebsite:
 
 HeartbeatMonitor:
   Enable: True
-  # The URL of the website to monitor for availability
-  WebsiteURL: https://uptime.betterstack.com/api/v1/heartbeat/4oQuXJnx8aos6ZeKUZqJci4x
-  # How long to wait for a response from the website before considering it down in seconds
+  WebsiteURL: https://sydneyapp.desmana-eagle.ts.net:8444/ping/dxtpntnko7fudiehq7rjug/sydney-lights
   HeartbeatTimeout: 5
   Frequency: 20
