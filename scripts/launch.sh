@@ -1,4 +1,10 @@
 #!/bin/bash
+# >>>>> pyutil-managed >>>>>
+# Managed by pyutil — do not edit this copy.
+# Source of truth: pyutil/launch.sh — edit there, then run pyutil/distribute.sh.
+# Updates refuse to overwrite local edits unless --force is used.
+# pyutil-source-sha256: a73165caf78607afeb47eed04505dc28f84c0f03806df34879cfefb03ac31441
+# <<<<< pyutil-managed <<<<<
 : '=======================================================
 Application Launcher
 
@@ -10,26 +16,73 @@ Requires Python and UV to be installed
 1/8/2026: Re-exec through `op run` to inject secrets into the environment
           in-memory (no plaintext .env written to disk).
 20/8/2026: Add APP_ENV guard to ensure .env.target is valid and APP_ENV is set. Does uv sync --extra all in dev environment.
+24/9/2026: Security fix (#11): unset OP_SERVICE_ACCOUNT_TOKEN (and OP_BIOMETRIC_UNLOCK_ENABLED)
+           on the second pass, so the 1Password service-account token is not inherited by
+           uv sync or the application process. Only the materialised op:// secrets remain.
+2/10/2026: Add --help usage output and --launch <module> to override launch_path from pyproject.toml.
+4/12/2026: --help/-h prints the launcher usage, then continues to launch the app with the flag
+           passed through, so the app can print its own usage too (#24).
 =========================================================='
 
 # set -euo pipefail
 
 PYPROJECT="pyproject.toml"
 
-# Parse --homedir argument from any position; default to the directory containing pyproject.toml
+# --help may appear anywhere. Print the launcher's usage, then carry on launching:
+# the flag stays in "$@" and is passed through to the app so it can print its own
+# usage. Skipped on the `op run` re-exec pass so the usage is only shown once.
+for arg in "$@"; do
+  if [ -z "${_LAUNCH_OP_INJECTED:-}" ] && { [ "$arg" = "--help" ] || [ "$arg" = "-h" ]; }; then
+    cat <<EOF
+Usage: $(basename "${BASH_SOURCE[0]}") [options]
+
+Options:
+  --homedir <dir>     Directory containing $PYPROJECT (default: this script's directory, or its parent).
+  --launch <module>   Python module/script to run, overriding launch_path from $PYPROJECT.
+  --config <path>     Config file path, forwarded to the app (also settable via APP_CONFIG).
+  --help, -h          Show this help message, then launch the app with --help/-h
+                      passed through so it shows its own usage.
+
+Any other options are passed through unchanged to the launched application.
+
+EOF
+    break
+  fi
+done
+
+# Parse --homedir/--launch arguments from any position; default HomeDir to the directory containing pyproject.toml
 ScriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Absolute path to this script, so we can safely re-exec ourselves regardless of cwd.
 SelfPath="$ScriptDir/$(basename "${BASH_SOURCE[0]}")"
 HomeDir=""
+LaunchOverride=""
+# --launch is a launcher-only flag, so strip it (and its value) from "$@" here — the
+# app never sees it. --homedir is left in place, matching existing behaviour.
+RemainingArgs=()
+skip_next=false
 for ((i=1; i<=$#; i++)); do
-  if [ "${!i}" = "--homedir" ]; then
+  arg="${!i}"
+  if $skip_next; then
+    skip_next=false
+    continue
+  fi
+  if [ "$arg" = "--homedir" ]; then
     j=$((i+1))
     if [ $j -le $# ]; then
       HomeDir="${!j}"
-      break
     fi
+    RemainingArgs+=("$arg")
+  elif [ "$arg" = "--launch" ]; then
+    j=$((i+1))
+    if [ $j -le $# ]; then
+      LaunchOverride="${!j}"
+      skip_next=true
+    fi
+  else
+    RemainingArgs+=("$arg")
   fi
 done
+set -- "${RemainingArgs[@]}"
 
 # If --homedir was not provided, locate the directory containing pyproject.toml
 if [ -z "$HomeDir" ]; then
@@ -134,6 +187,17 @@ if [ -z "${_LAUNCH_OP_INJECTED:-}" ] && [ -f "$EnvTemplate" ]; then
   exec op run --env-file="$EnvTemplate" -- "$SelfPath" "$@"
 fi
 
+# Second pass (reached via the re-exec above): the op:// references have been
+# resolved into the environment, but `op run` also passes through the
+# service-account token we exported on the first pass. That token can read every
+# item the service account can see — far more than the handful of op:// refs this
+# app needs — so drop it (and the biometric-unlock toggle that only mattered while
+# authenticating op) before uv sync and the app run. After this, only the
+# individual materialised secrets remain in the environment. See issue #11.
+if [ -n "${_LAUNCH_OP_INJECTED:-}" ]; then
+  unset OP_SERVICE_ACCOUNT_TOKEN OP_BIOMETRIC_UNLOCK_ENABLED
+fi
+
 # Second pass (secrets already injected above), or no template at all: also load
 # a plain .env if present, for local/non-op overrides. This never contains the
 # templated secrets — those already live in the environment.
@@ -160,8 +224,10 @@ if [ "$APP_ENV" = "development" ]; then
   echo "[launcher] WARNING: APP_ENV=development — running with development settings." >&2
 fi
 
-# Get the script name from pyproject.toml
-if [ -f "$PYPROJECT" ]; then
+# Get the script name from pyproject.toml, unless overridden with --launch
+if [ -n "$LaunchOverride" ]; then
+  ScriptName="$LaunchOverride"
+elif [ -f "$PYPROJECT" ]; then
   ScriptName=$(grep -E '^launch_path *= *"' "$PYPROJECT" | head -1 | sed -E 's/^launch_path *= *"([^"]+)".*$/\1/')
 else
   echo "Error: $PYPROJECT not found."

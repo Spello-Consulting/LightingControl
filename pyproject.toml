@@ -23,10 +23,11 @@ all = [
     "pytest>=8.0",
 ]
 
-
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.pyutil]
+managed_scripts = ["launch.sh"]
