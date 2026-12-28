@@ -443,7 +443,7 @@ wheels = [
 
 [[package]]
 name = "lightingcontrol"
-version = "2.2.2"
+version = "2.2.3"
 source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
@@ -472,7 +472,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'all'", specifier = ">=8.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "sc-foundation-services", specifier = ">=3.5.0" },
-    { name = "sc-smart-device", specifier = ">=3.3.1" },
+    { name = "sc-smart-device", specifier = ">=3.4.3" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32.0" },
 ]
 provides-extras = ["all"]
@@ -953,15 +953,15 @@ wheels = [
 
 [[package]]
 name = "sc-smart-device"
-version = "3.3.1"
+version = "3.4.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "sc-foundation-services" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/04/6e/aafa0493bb9397e8023a18cc4b109e29d92d658a4e0d3fbd44479bf07ac9/sc_smart_device-3.3.1.tar.gz", hash = "sha256:358c1440147431679cfdcc8868be33a87f370aa7bff13f741936319f5efdfc2c", size = 48749, upload-time = "2026-08-30T13:58:43.814Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/f8/1c7d0791b22400aa471c3bf6efc86d9cfe52013ca5706636e1ce88df4c03/sc_smart_device-3.4.3.tar.gz", hash = "sha256:775dab450903db73c24a442446caf7b59d275a5338e68714902f45c1fa46db16", size = 62794, upload-time = "2026-12-13T07:44:49.06Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/79/92a0348ade3c6cdc2ce27a4a7fa60f61ce12e6aab1be161967369e947828/sc_smart_device-3.3.1-py3-none-any.whl", hash = "sha256:fbab4b4ff5dd5b6c71fb63ff05d1ead7228eaf64f02fb8e6aaf4ebb63455df0a", size = 46129, upload-time = "2026-08-30T13:58:42.637Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/64/a98680476911c7edba720071ac001f1160293186b96579e3eb493b9aca41/sc_smart_device-3.4.3-py3-none-any.whl", hash = "sha256:a178bd4438ea1bb51b5eb3dbe520899d2adec286cac81f43c59b8c0cf5ead185", size = 52965, upload-time = "2026-12-13T07:44:47.888Z" },
 ]
 
 [[package]]
