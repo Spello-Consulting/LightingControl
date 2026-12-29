@@ -514,7 +514,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'all'", specifier = ">=8.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "sc-foundation-services", specifier = ">=3.5.0" },
-    { name = "sc-smart-device", specifier = ">=3.4.3" },
+    { name = "sc-smart-device", specifier = ">=3.4.5" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32.0" },
 ]
 provides-extras = ["all"]
@@ -1032,15 +1032,15 @@ wheels = [
 
 [[package]]
 name = "sc-smart-device"
-version = "3.4.3"
+version = "3.4.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "sc-foundation-services" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fa/f8/1c7d0791b22400aa471c3bf6efc86d9cfe52013ca5706636e1ce88df4c03/sc_smart_device-3.4.3.tar.gz", hash = "sha256:775dab450903db73c24a442446caf7b59d275a5338e68714902f45c1fa46db16", size = 62794, upload-time = "2026-12-13T07:44:49.06Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/9a/ffe8cb7efface8e8d5b37cc1763be93262c13335b4f91ae0d9a6b3a09d7a/sc_smart_device-3.4.5.tar.gz", hash = "sha256:8bb0968b24dc9d08eaf7d035b8712cb2a28e875e37967ff04e9683450b140b7f", size = 65039, upload-time = "2026-12-29T02:12:31.464Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/64/a98680476911c7edba720071ac001f1160293186b96579e3eb493b9aca41/sc_smart_device-3.4.3-py3-none-any.whl", hash = "sha256:a178bd4438ea1bb51b5eb3dbe520899d2adec286cac81f43c59b8c0cf5ead185", size = 52965, upload-time = "2026-12-13T07:44:47.888Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/1d/31693eed2440dad00a7f5a0a843014123b8584ce312a90eaef9fd2a8a7d6/sc_smart_device-3.4.5-py3-none-any.whl", hash = "sha256:c28b50ea96a68e012e56bad0137dbfc970f2c5120cc75ff38d5b3a609772e26d", size = 53622, upload-time = "2026-12-29T02:12:30.378Z" },
 ]
 
 [[package]]
