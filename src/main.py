@@ -157,7 +157,7 @@ def main():  # noqa: PLR0912, PLR0914, PLR0915
 
     try:
         smart_switch_control = SCSmartDevice(logger, smart_switch_settings, wake_event)
-    except RuntimeError as e:
+    except (RuntimeError, TimeoutError) as e:
         logger.log_fatal_error(f"SCSmartDevice initialisation error: {e}")
         sys.exit(1)
 
